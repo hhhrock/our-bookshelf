@@ -10,11 +10,11 @@
 </style>
 </head>
 <body><main class="wrap">
-<div class="top"><div style="display:flex;align-items:center;min-width:0"><button class="brand" id="homeBtn">📚 우리 가족 책장</button><span class="version-label">v1.0.18</span></div><div class="top-actions"><button class="admin" id="adminBtn">관리자 로그인</button></div></div>
+<div class="top"><div style="display:flex;align-items:center;min-width:0"><button class="brand" id="homeBtn">📚 우리 가족 책장</button><span class="version-label">v1.0.19</span></div><div class="top-actions"><button class="admin" id="adminBtn">관리자 로그인</button></div></div>
 <section id="homeView">
 <header class="hero"><div class="mark">📚</div><h1>우리 가족 책장</h1><p>책을 읽고, 한 권씩 채워가는<br>나만의 독서 공간</p></header>
 <p class="choose">누구의 책장을 열어볼까요?</p>
-<div class="kids"><button class="kid" data-child="eunho"><span class="avatar">🧑🏻‍🚀</span><h2>은호</h2><p>첫째 · 나의 책장</p><span class="btn primary">책장 열기 →</span></button><button class="kid" data-child="eunjung"><span class="avatar">🧑🏻‍🎨</span><h2>은준</h2><p>둘째 · 나의 책장</p><span class="btn bluebtn">책장 열기 →</span></button></div>
+<div class="kids"><button class="kid" type="button" data-child="eunho" onclick="window.openFamilyShelf &amp;&amp; window.openFamilyShelf('eunho')"><span class="avatar">🧑🏻‍🚀</span><h2>은호</h2><p>첫째 · 나의 책장</p><span class="btn primary">책장 열기 →</span></button><button class="kid" type="button" data-child="eunjung" onclick="window.openFamilyShelf &amp;&amp; window.openFamilyShelf('eunjung')"><span class="avatar">🧑🏻‍🎨</span><h2>은준</h2><p>둘째 · 나의 책장</p><span class="btn bluebtn">책장 열기 →</span></button></div>
 <p class="footer">한 권의 책이 쌓여 나만의 이야기가 됩니다.</p>
 </section>
 <section id="shelfView" class="hidden">
@@ -54,6 +54,7 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2400)}
 function showHome(){admin=false;$('homeView').classList.remove('hidden');$('shelfView').classList.add('hidden');$('adminBtn').textContent='관리자 로그인'}
 function openShelf(id){child=id;period='month';$('homeView').classList.add('hidden');$('shelfView').classList.remove('hidden');$('personName').textContent=kids[id].name;$('personAvatar').textContent=kids[id].avatar;$('personAvatar').className='avatar'+(id==='eunjung'?' blue':'');render()}
+window.openFamilyShelf=function(id){if(!kids[id])return;try{openShelf(id)}catch(error){console.error('책장 열기 오류',error);$('homeView').classList.remove('hidden');$('shelfView').classList.add('hidden');toast('책장을 여는 중 오류가 발생했습니다: '+error.message)}};
 function ownBooks(){return state.books.filter(b=>b.child===child)}
 function firstCompletions(){const seen=new Set();return ownBooks().filter(b=>b.completed&&b.finishDate).sort((a,b)=>(a.finishDate||'').localeCompare(b.finishDate||'')).filter(b=>{const k=b.title.trim().toLocaleLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
 function periodKey(){const d=new Date();if(period==='year')return String(d.getFullYear()+periodOffset);d.setDate(1);d.setMonth(d.getMonth()+periodOffset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
