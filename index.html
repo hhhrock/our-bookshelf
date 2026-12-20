@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>우리 가족 책장</title>
+  <style>
+    :root{--ink:#26332e;--muted:#78817b;--paper:#f7f5ef;--card:#fffefa;--line:#e9e5da;--green:#527b61;--green-dark:#365b45;--peach:#f2b48f;--blue:#a9c8df}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+    .wrap{width:min(100% - 40px,900px);margin:0 auto;padding:52px 0 36px}
+    header{text-align:center;margin-bottom:42px}
+    .mark{width:54px;height:54px;margin:0 auto 18px;border-radius:18px;background:#e5ecdf;display:grid;place-items:center;font-size:28px}
+    h1{font-size:clamp(27px,5vw,38px);letter-spacing:-1.5px;margin:0 0 10px;font-weight:850}
+    .intro{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+    .choose{font-size:13px;color:#929990;text-align:center;margin:0 0 15px}
+    .kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:650px;margin:0 auto}
+    .kid{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:25px;padding:27px 20px 24px;text-align:center;color:inherit;cursor:pointer;box-shadow:0 5px 18px #283b2c08;transition:transform .18s,box-shadow .18s,border-color .18s}
+    .kid:hover{transform:translateY(-4px);box-shadow:0 12px 26px #283b2c12;border-color:#cbd7c8}
+    .kid:focus-visible{outline:3px solid #527b61;outline-offset:4px}
+    .avatar{width:112px;height:112px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;font-size:56px}
+    .one .avatar{background:#f8e4d6}.two .avatar{background:#dceaf2}
+    .kid-name{font-size:24px;font-weight:850;letter-spacing:-.8px;margin:0 0 5px}
+    .kid-age{font-size:13px;color:var(--muted);margin:0 0 19px}
+    .go{display:inline-flex;align-items:center;gap:7px;border-radius:99px;background:#edf1e9;color:var(--green-dark);padding:10px 16px;font-size:13px;font-weight:750}
+    .two .go{background:#edf3f6;color:#45677d}
+    footer{text-align:center;margin-top:42px;color:#a0a49d;font-size:12px}
+    @media(max-width:520px){.wrap{padding-top:38px}.kids{grid-template-columns:1fr;max-width:360px;gap:13px}.kid{display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto auto auto;column-gap:16px;text-align:left;padding:17px 18px;border-radius:20px}.avatar{width:76px;height:76px;font-size:39px;grid-row:1/4;margin:0}.kid-name{align-self:end;font-size:21px}.kid-age{margin:3px 0 9px}.go{justify-self:start;padding:7px 12px;font-size:12px}header{margin-bottom:30px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="mark" aria-hidden="true">📚</div>
+      <h1>우리 가족 책장</h1>
+      <p class="intro">책을 읽고, 한 권씩 채워가는<br>나만의 독서 공간</p>
+    </header>
+    <p class="choose">누구의 책장을 열어볼까요?</p>
+    <section class="kids" aria-label="독서 공간 선택">
+      <button class="kid one" type="button" onclick="openShelf('eunho')">
+        <span class="avatar" aria-hidden="true">🧑🏻‍🚀</span>
+        <span class="kid-name">은호</span>
+        <span class="kid-age">첫째 · 나의 책장</span>
+        <span class="go">책장 열기 <span aria-hidden="true">→</span></span>
+      </button>
+      <button class="kid two" type="button" onclick="openShelf('eunjung')">
+        <span class="avatar" aria-hidden="true">🧑🏻‍🎨</span>
+        <span class="kid-name">은준</span>
+        <span class="kid-age">둘째 · 나의 책장</span>
+        <span class="go">책장 열기 <span aria-hidden="true">→</span></span>
+      </button>
+    </section>
+    <footer>한 권의 책이 쌓여 나만의 이야기가 됩니다.</footer>
+  </main>
+  <script>
+    function openShelf(child){
+      alert(child === 'eunho' ? '은호의 책장을 준비하고 있어요.' : '은준의 책장을 준비하고 있어요.');
+    }
+  </script>
+</body>
+</html>
