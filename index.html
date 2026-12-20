@@ -1,62 +1,48 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ef">
-  <title>우리 가족 책장</title>
-  <style>
-    :root{--ink:#26332e;--muted:#78817b;--paper:#f7f5ef;--card:#fffefa;--line:#e9e5da;--green:#527b61;--green-dark:#365b45;--peach:#f2b48f;--blue:#a9c8df}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
-    .wrap{width:min(100% - 40px,900px);margin:0 auto;padding:52px 0 36px}
-    header{text-align:center;margin-bottom:42px}
-    .mark{width:54px;height:54px;margin:0 auto 18px;border-radius:18px;background:#e5ecdf;display:grid;place-items:center;font-size:28px}
-    h1{font-size:clamp(27px,5vw,38px);letter-spacing:-1.5px;margin:0 0 10px;font-weight:850}
-    .intro{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
-    .choose{font-size:13px;color:#929990;text-align:center;margin:0 0 15px}
-    .kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:650px;margin:0 auto}
-    .kid{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:25px;padding:27px 20px 24px;text-align:center;color:inherit;cursor:pointer;box-shadow:0 5px 18px #283b2c08;transition:transform .18s,box-shadow .18s,border-color .18s}
-    .kid:hover{transform:translateY(-4px);box-shadow:0 12px 26px #283b2c12;border-color:#cbd7c8}
-    .kid:focus-visible{outline:3px solid #527b61;outline-offset:4px}
-    .avatar{width:112px;height:112px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;font-size:56px}
-    .one .avatar{background:#f8e4d6}.two .avatar{background:#dceaf2}
-    .kid-name{font-size:24px;font-weight:850;letter-spacing:-.8px;margin:0 0 5px}
-    .kid-age{font-size:13px;color:var(--muted);margin:0 0 19px}
-    .go{display:inline-flex;align-items:center;gap:7px;border-radius:99px;background:#edf1e9;color:var(--green-dark);padding:10px 16px;font-size:13px;font-weight:750}
-    .two .go{background:#edf3f6;color:#45677d}
-    footer{text-align:center;margin-top:42px;color:#a0a49d;font-size:12px}
-    @media(max-width:520px){.wrap{padding-top:38px}.kids{grid-template-columns:1fr;max-width:360px;gap:13px}.kid{display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto auto auto;column-gap:16px;text-align:left;padding:17px 18px;border-radius:20px}.avatar{width:76px;height:76px;font-size:39px;grid-row:1/4;margin:0}.kid-name{align-self:end;font-size:21px}.kid-age{margin:3px 0 9px}.go{justify-self:start;padding:7px 12px;font-size:12px}header{margin-bottom:30px}}
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header>
-      <div class="mark" aria-hidden="true">📚</div>
-      <h1>우리 가족 책장</h1>
-      <p class="intro">책을 읽고, 한 권씩 채워가는<br>나만의 독서 공간</p>
-    </header>
-    <p class="choose">누구의 책장을 열어볼까요?</p>
-    <section class="kids" aria-label="독서 공간 선택">
-      <button class="kid one" type="button" onclick="openShelf('eunho')">
-        <span class="avatar" aria-hidden="true">🧑🏻‍🚀</span>
-        <span class="kid-name">은호</span>
-        <span class="kid-age">첫째 · 나의 책장</span>
-        <span class="go">책장 열기 <span aria-hidden="true">→</span></span>
-      </button>
-      <button class="kid two" type="button" onclick="openShelf('eunjung')">
-        <span class="avatar" aria-hidden="true">🧑🏻‍🎨</span>
-        <span class="kid-name">은준</span>
-        <span class="kid-age">둘째 · 나의 책장</span>
-        <span class="go">책장 열기 <span aria-hidden="true">→</span></span>
-      </button>
-    </section>
-    <footer>한 권의 책이 쌓여 나만의 이야기가 됩니다.</footer>
-  </main>
-  <script>
-    function openShelf(child){
-      alert(child === 'eunho' ? '은호의 책장을 준비하고 있어요.' : '은준의 책장을 준비하고 있어요.');
-    }
-  </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ef">
+<title>우리 가족 책장</title>
+<style>
+:root{--ink:#26332e;--muted:#78817b;--paper:#f7f5ef;--card:#fffefa;--line:#e9e5da;--green:#527b61;--dark:#365b45;--blue:#55788c;--red:#b65d50}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(100% - 32px,900px);margin:auto;padding:30px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{border:0;background:none;color:var(--ink);font-weight:850;font-size:19px}.admin{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 14px;color:var(--dark);font-size:13px;font-weight:750}.hero{text-align:center;margin:34px 0}.mark{font-size:35px}.hero h1{font-size:clamp(27px,5vw,38px);letter-spacing:-1.5px;margin:8px 0}.muted{color:var(--muted)}.small{font-size:12px}.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:650px;margin:auto}.kid,.panel,.stat,.book{border:1px solid var(--line);background:var(--card);border-radius:22px;box-shadow:0 5px 18px #283b2c08}.kid{padding:25px;text-align:center;color:var(--ink)}.avatar{width:100px;height:100px;margin:auto auto 12px;border-radius:50%;display:grid;place-items:center;font-size:50px;background:#f8e4d6}.kid:nth-child(2) .avatar{background:#dceaf2}.kid h2{margin:6px}.kid .muted{font-size:13px}.primary,.secondary,.danger{border:0;border-radius:12px;padding:11px 16px;font-weight:750}.primary{background:var(--green);color:white}.secondary{background:#edf1e9;color:var(--dark)}.danger{background:#faeeeb;color:var(--red)}.back{border:0;background:none;color:var(--muted);padding:8px 0}.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.shelf-title{display:flex;align-items:center;gap:14px}.shelf-title .avatar{width:62px;height:62px;margin:0;font-size:32px}.shelf-title h1{margin:0;font-size:27px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat{padding:17px;text-align:center}.stat strong{display:block;font-size:26px;color:var(--dark)}.stat span{font-size:12px;color:var(--muted)}.panel{padding:19px;margin:16px 0}.panel h2{font-size:17px;margin:0 0 14px}.bar{height:12px;border-radius:99px;background:#eceee8;overflow:hidden}.bar>i{display:block;height:100%;background:var(--green);border-radius:99px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-radius:99px;background:white;padding:8px 13px;color:var(--muted)}.tabs button.active{background:var(--dark);color:white;border-color:var(--dark)}.books{display:grid;gap:10px}.book{padding:14px;display:grid;grid-template-columns:1fr auto;gap:8px}.book h3{margin:0 0 4px;font-size:15px}.book p{margin:0;color:var(--muted);font-size:12px}.book-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.book-actions button{font-size:12px;padding:7px 10px}.pill{display:inline-block;border-radius:99px;background:#edf1e9;color:var(--dark);padding:4px 8px;font-size:11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px;font-size:12px;color:var(--muted)}.field.full{grid-column:1/-1}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fffefa;color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.hidden{display:none!important}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}.notice{font-size:12px;line-height:1.6;color:var(--muted);background:#f1f0e9;border-radius:12px;padding:12px;margin-top:16px}.overlay{position:fixed;inset:0;background:#18221dcc;display:grid;place-items:center;padding:18px;z-index:5}.dialog{background:var(--card);border-radius:20px;padding:22px;width:min(100%,420px)}.dialog h2{margin:0 0 14px}.dialog input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px}.footer{text-align:center;color:#a0a49d;font-size:11px;margin-top:30px}
+@media(max-width:540px){.kids{grid-template-columns:1fr;max-width:370px}.kid{display:grid;grid-template-columns:76px 1fr;text-align:left;column-gap:14px;padding:15px}.kid .avatar{width:76px;height:76px;font-size:38px;grid-row:1/4;margin:0}.kid h2{align-self:end;margin:0}.kid .muted{margin:3px 0}.kid .primary{justify-self:start;padding:8px 12px}.stats{gap:7px}.stat{padding:12px 5px}.stat strong{font-size:22px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.headrow{align-items:flex-start}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><button class="brand" onclick="home()">📚 우리 가족 책장</button><button class="admin" id="adminBtn" onclick="adminAction()">관리자 로그인</button></div>
+<section id="homeView"><header class="hero"><div class="mark">📚</div><h1>우리 가족 책장</h1><p class="muted">책을 읽고, 한 권씩 채워가는 나만의 독서 공간</p></header><div class="kids"><button class="kid" onclick="openShelf('eunho')"><span class="avatar">🧑🏻‍🚀</span><h2>은호</h2><p class="muted">첫째 · 나의 책장</p><span class="primary">책장 열기 →</span></button><button class="kid" onclick="openShelf('eunjung')"><span class="avatar">🧑🏻‍🎨</span><h2>은준</h2><p class="muted">둘째 · 나의 책장</p><span class="primary">책장 열기 →</span></button></div><p class="footer">한 권의 책이 쌓여 나만의 이야기가 됩니다.</p></section>
+<section id="shelfView" class="hidden"><button class="back" onclick="home()">← 아이 선택으로</button><div class="headrow"><div class="shelf-title"><div class="avatar" id="sAvatar"></div><div><h1 id="sName"></h1><span class="muted small">나의 독서 기록</span></div></div><span class="pill" id="adminState">공개 책장</span></div>
+<div class="stats"><div class="stat"><strong id="totalBooks">0</strong><span>완독한 책</span></div><div class="stat"><strong id="totalPages">0</strong><span>완독한 페이지</span></div><div class="stat"><strong id="readingCount">0</strong><span>읽는 중</span></div></div>
+<div class="panel"><h2>📈 독서 통계</h2><div class="tabs"><button class="active" data-period="month" onclick="setPeriod('month')">월별</button><button data-period="year" onclick="setPeriod('year')">연도별</button><button data-period="all" onclick="setPeriod('all')">누적</button></div><div style="display:flex;justify-content:space-between;margin:16px 0 8px"><strong id="periodLabel">이번 달</strong><strong id="periodBooks">0권 · 0쪽</strong></div><div class="bar"><i id="periodBar" style="width:0%"></i></div><p class="muted small" id="periodHint">완독일 기준 집계</p></div>
+<div class="panel"><div class="headrow"><h2>📚 나의 책장</h2><span class="muted small" id="bookSummary"></span></div><div id="bookList" class="books"></div><p class="notice" id="publicNotice">책 제목과 읽는 중인 책의 정보는 관리자에게만 표시됩니다.</p></div>
+<div id="adminPanel" class="panel hidden"><h2 id="formTitle">책 등록</h2><form id="bookForm"><input type="hidden" id="bookId"><div class="formgrid"><label class="field full">책 제목<input id="bookTitle" required maxlength="120"></label><label class="field">전체 페이지<input id="bookPages" type="number" min="1" max="100000" required></label><label class="field">현재 페이지<input id="bookProgress" type="number" min="0" value="0" required></label><label class="field">읽기 시작일<input id="startDate" type="date"></label><label class="field">완독일<input id="finishDate" type="date"></label></div><div class="actions"><button class="primary" type="submit">저장하기</button><button class="secondary" type="button" onclick="resetForm()">새 책 등록</button></div></form><p class="notice">현재 페이지가 전체 페이지에 도달하면 완독 처리됩니다. 완독일은 직접 수정할 수 있습니다. 같은 책을 다시 읽어도 최초 완독만 누적 통계에 반영됩니다.</p><div class="actions"><button class="danger" onclick="setGoal()">독서 목표 설정</button><button class="secondary" onclick="exportData()">백업 파일 내려받기</button><button class="secondary" onclick="document.getElementById('importFile').click()">백업 복원</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div><p class="muted small" id="goalText"></p></div>
+</section></main><div id="modal" class="overlay hidden"><div class="dialog"><h2 id="modalTitle">관리자 인증</h2><p id="modalText" class="muted small"></p><input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호"><div class="actions"><button class="primary" onclick="submitPin()">확인</button><button class="secondary" onclick="closeModal()">취소</button></div></div></div>
+<script>
+const KEY='familyBookshelf_v1',PINKEY='familyBookshelfPin_v1';
+let data=load(),current='eunho',isAdmin=false,period='month';
+const kids={eunho:{name:'은호',avatar:'🧑🏻‍🚀'},eunjung:{name:'은준',avatar:'🧑🏻‍🎨'}};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{books:[],goals:{}}}catch{return{books:[],goals:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function today(){return new Date().toLocaleDateString('sv-SE')}
+function home(){document.getElementById('homeView').classList.remove('hidden');document.getElementById('shelfView').classList.add('hidden');isAdmin=false;updateAdminButton()}
+function openShelf(k){current=k;document.getElementById('homeView').classList.add('hidden');document.getElementById('shelfView').classList.remove('hidden');document.getElementById('sName').textContent=kids[k].name;document.getElementById('sAvatar').textContent=kids[k].avatar;render()}
+function records(){return data.books.filter(b=>b.child===current)}
+function doneBooks(){return records().filter(b=>b.completed&&b.finishDate)}
+function uniqueCompleted(){let seen=new Set();return doneBooks().filter(b=>{if(seen.has(b.title.trim().toLowerCase()))return false;seen.add(b.title.trim().toLowerCase());return true})}
+function inPeriod(b){let d=b.finishDate||'';if(period==='month')return d.slice(0,7)===today().slice(0,7);if(period==='year')return d.slice(0,4)===today().slice(0,4);return true}
+function render(){let all=records(),done=uniqueCompleted(),totalPages=done.reduce((s,b)=>s+b.pages,0),reading=all.filter(b=>!b.completed).length;document.getElementById('totalBooks').textContent=done.length;document.getElementById('totalPages').textContent=totalPages.toLocaleString('ko-KR');document.getElementById('readingCount').textContent=reading;let subset=done.filter(inPeriod),pPages=subset.reduce((s,b)=>s+b.pages,0);document.getElementById('periodLabel').textContent=period==='month'?today().slice(0,7):period==='year'?today().slice(0,4)+'년':'누적';document.getElementById('periodBooks').textContent=subset.length+'권 · '+pPages.toLocaleString('ko-KR')+'쪽';document.getElementById('periodBar').style.width=(subset.length?Math.min(100,subset.length*10):0)+'%';document.getElementById('periodHint').textContent='완독일 기준 · '+(period==='all'?'전체 기간':period==='month'?'이번 달':'올해');document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x.dataset.period===period));document.getElementById('bookSummary').textContent=isAdmin?all.length+'권 등록':'완독 '+done.length+'권';document.getElementById('adminState').textContent=isAdmin?'관리자 모드':'공개 책장';document.getElementById('adminPanel').classList.toggle('hidden',!isAdmin);document.getElementById('publicNotice').classList.toggle('hidden',isAdmin);document.getElementById('goalText').textContent=data.goals[current]?'목표: '+data.goals[current]+'권 완독':'';let visible=isAdmin?all:done;document.getElementById('bookList').innerHTML=visible.length?visible.sort((a,b)=>(b.finishDate||'').localeCompare(a.finishDate||'')).map(b=>'<article class="book"><div><h3>'+esc(b.title)+'</h3><p>'+b.pages.toLocaleString()+'쪽 · '+(b.completed?'완독 '+(b.finishDate||'날짜 미정'):'읽는 중 · '+b.progress+'/'+b.pages+'쪽')+'</p></div>'+(isAdmin?'<div class="book-actions"><button class="secondary" onclick="editBook(\''+b.id+'\')">수정</button><button class="danger" onclick="deleteBook(\''+b.id+'\')">삭제</button></div>':'<span class="pill">완독</span>')+'</article>').join(''):'<div class="empty">'+(isAdmin?'등록된 책이 없습니다. 첫 책을 등록해 보세요.':'아직 완독한 책이 없습니다. 첫 번째 책을 완독해 보세요!')+'</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setPeriod(p){period=p;render()}
+function updateAdminButton(){document.getElementById('adminBtn').textContent=isAdmin?'관리자 로그아웃':'관리자 로그인'}
+function adminAction(){if(isAdmin){isAdmin=false;render();updateAdminButton();return}document.getElementById('modalTitle').textContent=localStorage.getItem(PINKEY)?'관리자 로그인':'관리자 비밀번호 설정';document.getElementById('modalText').textContent=localStorage.getItem(PINKEY)?'설정한 비밀번호를 입력하세요.':'처음 한 번 관리자 비밀번호를 설정합니다.';document.getElementById('pinInput').value='';document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function submitPin(){let p=document.getElementById('pinInput').value;if(p.length<4){alert('4자리 이상 입력해 주세요.');return}let old=localStorage.getItem(PINKEY);if(old&&old!==p){alert('비밀번호가 맞지 않습니다.');return}if(!old)localStorage.setItem(PINKEY,p);isAdmin=true;closeModal();updateAdminButton();if(!document.getElementById('shelfView').classList.contains('hidden'))render()}
+function resetForm(){document.getElementById('bookForm').reset();document.getElementById('bookId').value='';document.getElementById('bookProgress').value=0;document.getElementById('formTitle').textContent='책 등록';document.getElementById('startDate').value=today();document.getElementById('finishDate').value=''}
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();if(!isAdmin)return;let id=document.getElementById('bookId').value,title=document.getElementById('bookTitle').value.trim(),pages=+document.getElementById('bookPages').value,progress=Math.min(pages,+document.getElementById('bookProgress').value),old=data.books.find(b=>b.id===id),completed=progress>=pages,finishDate=document.getElementById('finishDate').value||(completed?(old?.finishDate||today()):'');let b={id:id||crypto.randomUUID(),child:current,title,pages,progress,startDate:document.getElementById('startDate').value||today(),completed,finishDate};if(old)Object.assign(old,b);else data.books.push(b);save();resetForm();render()});
+function editBook(id){let b=data.books.find(x=>x.id===id);if(!b)return;document.getElementById('bookId').value=b.id;document.getElementById('bookTitle').value=b.title;document.getElementById('bookPages').value=b.pages;document.getElementById('bookProgress').value=b.progress;document.getElementById('startDate').value=b.startDate||'';document.getElementById('finishDate').value=b.finishDate||'';document.getElementById('formTitle').textContent='책 정보 수정';document.getElementById('bookTitle').focus()}
+function deleteBook(id){let b=data.books.find(x=>x.id===id);if(!b||!confirm('「'+b.title+'」 기록을 삭제할까요?'))return;data.books=data.books.filter(x=>x.id!==id);save();render()}
+function setGoal(){let n=prompt('이 아이의 누적 완독 목표 권수를 입력하세요.',data.goals[current]||'');if(n===null)return;if(n.trim()===''){delete data.goals[current]}else if(Number.isInteger(+n)&&+n>0){data.goals[current]=+n}else{alert('1 이상의 숫자를 입력해 주세요.');return}save();render()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='family-bookshelf-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.books)||!x.goals)throw Error();if(!confirm('현재 기록을 백업 파일 내용으로 교체할까요?'))return;data=x;save();render();alert('복원했습니다.')}catch{alert('올바른 백업 파일이 아닙니다.')}};r.readAsText(f);e.target.value=''}
+home();resetForm();
+</script></body></html>
