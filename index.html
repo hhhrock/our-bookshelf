@@ -10,7 +10,7 @@
 </style>
 </head>
 <body><main class="wrap">
-<div class="top"><div style="display:flex;align-items:center;min-width:0"><button class="brand" id="homeBtn">📚 우리 가족 책장</button><span class="version-label">v1.0.19</span></div><div class="top-actions"><button class="admin" id="adminBtn">관리자 로그인</button></div></div>
+<div class="top"><div style="display:flex;align-items:center;min-width:0"><button class="brand" id="homeBtn">📚 우리 가족 책장</button><span class="version-label">v1.0.20</span></div><div class="top-actions"><button class="admin" id="adminBtn">관리자 로그인</button></div></div>
 <section id="homeView">
 <header class="hero"><div class="mark">📚</div><h1>우리 가족 책장</h1><p>책을 읽고, 한 권씩 채워가는<br>나만의 독서 공간</p></header>
 <p class="choose">누구의 책장을 열어볼까요?</p>
@@ -47,7 +47,8 @@ const DATA_KEY='familyBookshelfData_v2',OLD_KEY='familyBookshelf_v1',PIN_KEY='fa
 const kids={eunho:{name:'은호',avatar:'🧑🏻‍🚀'},eunjung:{name:'은준',avatar:'🧑🏻‍🎨'}};
 const $=id=>document.getElementById(id);
 let state=readData(),child='eunho',admin=false,period='month',periodOffset=0,view='books',toastTimer;
-function normalizeBook(b){if(!b||typeof b!=='object')return null;const pages=Math.max(1,Math.floor(Number(b.pages)||1)),progress=Math.max(0,Math.min(pages,Math.floor(Number(b.progress)||0))),title=String(b.title||'').trim(),childId=b.child==='eunjung'?'eunjung':'eunho';if(!title)return null;const completed=!!b.completed||progress>=pages;return{id:String(b.id||('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,7))),child:childId,title,pages,progress,startDate:String(b.startDate||''),completed,finishDate:completed?String(b.finishDate||today()):''}}\nfunction readData(){try{const v=JSON.parse(localStorage.getItem(DATA_KEY));if(v&&Array.isArray(v.books))return{books:v.books.map(normalizeBook).filter(Boolean),goals:v.goals&&typeof v.goals==='object'?v.goals:{}};const old=JSON.parse(localStorage.getItem(OLD_KEY));if(old&&Array.isArray(old.books)){const migrated={books:old.books.map(normalizeBook).filter(Boolean),goals:old.goals&&typeof old.goals==='object'?old.goals:{}};localStorage.setItem(DATA_KEY,JSON.stringify(migrated));return migrated}}catch(e){}return{books:[],goals:{}}}
+function normalizeBook(b){if(!b||typeof b!=='object')return null;const pages=Math.max(1,Math.floor(Number(b.pages)||1)),progress=Math.max(0,Math.min(pages,Math.floor(Number(b.progress)||0))),title=String(b.title||'').trim(),childId=b.child==='eunjung'?'eunjung':'eunho';if(!title)return null;const completed=!!b.completed||progress>=pages;return{id:String(b.id||('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,7))),child:childId,title,pages,progress,startDate:String(b.startDate||''),completed,finishDate:completed?String(b.finishDate||today()):''}}
+function readData(){try{const v=JSON.parse(localStorage.getItem(DATA_KEY));if(v&&Array.isArray(v.books))return{books:v.books.map(normalizeBook).filter(Boolean),goals:v.goals&&typeof v.goals==='object'?v.goals:{}};const old=JSON.parse(localStorage.getItem(OLD_KEY));if(old&&Array.isArray(old.books)){const migrated={books:old.books.map(normalizeBook).filter(Boolean),goals:old.goals&&typeof old.goals==='object'?old.goals:{}};localStorage.setItem(DATA_KEY,JSON.stringify(migrated));return migrated}}catch(e){}return{books:[],goals:{}}}
 function persist(){try{localStorage.setItem(DATA_KEY,JSON.stringify(state));return true}catch(e){toast('저장 공간이 부족합니다. 백업 후 불필요한 데이터를 정리해 주세요.');return false}}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
